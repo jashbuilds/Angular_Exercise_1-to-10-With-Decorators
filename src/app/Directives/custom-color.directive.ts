@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, input } from '@angular/core';
+import { Directive, ElementRef, HostListener, Input } from '@angular/core';
 
 @Directive({
   selector: '[appCustomColor]'
@@ -7,10 +7,11 @@ export class CustomColorDirective {
 
   constructor(private el: ElementRef) { }
 
-  appHoverColor = input<string>()
+  // appHoverColor = input<string>()
+  @Input() appHoverColor: string = 'black';
 
   @HostListener('mouseenter') onMouseEnter() {
-    this.changeColor(this.appHoverColor() || 'black');
+    this.changeColor(this.appHoverColor || 'black');
   }
 
   @HostListener('mouseleave') onMouseLeave() {

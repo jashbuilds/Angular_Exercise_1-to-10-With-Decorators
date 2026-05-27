@@ -1,10 +1,10 @@
 <app-form-fields (dataAdded)="onCustomerAdded()" />
 
-<div class="container mt-3 border border-rounded rounded-3 px-sm-5 px-3 py-4" [class]="customerService.customerData().length === 0 ? 'border-muted' : 'border-success'">
+<div class="container mt-3 border border-rounded rounded-3 px-sm-5 px-3 py-4" [class]="customerService.customerData.length === 0 ? 'border-muted' : 'border-success'">
     <div class="d-flex align-items-center justify-content-end gap-2 mb-3"
-        *appUnless="customerService.customerData().length === 0">
+        *appUnless="customerService.customerData.length === 0">
         <label for="status" class="form-label m-0 fw-medium">Status</label>
-        <select class="form-select w-auto" #status (change)="filterByStatus(status.value)"
+        <select class="form-select w-auto" (change)="filterByStatus()"
             aria-label="selection" id="status"
             name="status"
             [(ngModel)]="selectStatus" required>
@@ -16,17 +16,17 @@
 
     <!-- Used appUnless Directive here (Task 2 Definition) that checks if customer data is empty -->
     <div class="text-center p-3"
-        *appUnless="filteredCustomerData().length > 0">
+        *appUnless="filteredCustomerData.length > 0">
         <p class="fs-3 text-secondary m-1">! No Customer Found</p>
     </div>
     <div class="table-responsive">
-        @if(filteredCustomerData().length > 0) {
+        @if(filteredCustomerData.length > 0) {
         <table class="table">
             <thead>
                 <tr>
                     <th scope="col" class="cursor-pointer text-nowrap"
                         (click)="sortByName()">Name <img
-                            [src]="sortState() === 'none' ? 'sort-arrow.svg' : sortState() === 'asc' ? 'sort-up.svg' : 'sort-down.svg'"
+                            [src]="sortState === 'none' ? 'sort-arrow.svg' : sortState === 'asc' ? 'sort-up.svg' : 'sort-down.svg'"
                             alt="sort" width="16" height="16"></th>
                     <th scope="col">Email</th>
                     <th scope="col">City</th>
@@ -37,7 +37,7 @@
                 </tr>
             </thead>
             <tbody>
-                @for (data of filteredCustomerData(); track $index) {
+                @for (data of filteredCustomerData; track $index) {
                 <tr>
                     <th>{{ data.name }}</th>
                     <td class="w-25">{{ data.email }}</td>

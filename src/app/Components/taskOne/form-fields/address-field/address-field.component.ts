@@ -11,12 +11,12 @@ import { CharsOnlyDirective } from '../../../../Directives/chars-only.directive'
 })
 export class AddressFieldComponent {
 
-  cityInput = signal('')
-  stateInput = signal('')
-  pincodeInput = signal<string | null>(null)
+  cityInput = ''
+  stateInput = ''
+  pincodeInput = null
 
   isAddressValid() {
-    return this.cityInput() !== '' && this.stateInput() !== '' && this.pincodeInput() !== null && this.pincodeInput() !== '';
+    return this.cityInput !== '' && this.stateInput !== '' && this.pincodeInput !== null && this.pincodeInput !== '';
   }
 
   preventChars(event: KeyboardEvent) {

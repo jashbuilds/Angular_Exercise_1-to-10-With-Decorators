@@ -1,4 +1,4 @@
-import { Component, computed, effect, signal, viewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { FormFieldsComponent } from '../form-fields/form-fields.component';
 import { CustomerDataService } from '../../../Services/customer-data.service';
 import { AddressFieldComponent } from '../form-fields/address-field/address-field.component';
@@ -13,93 +13,85 @@ import { UnlessDirective } from '../../../Directives/unless.directive';
 })
 export class CustomerDataComponent {
 
-  filteredCustomerData = computed(() => {
-    const status = this.selectStatus().toLowerCase();
-    const data = this.customerService.customerData();
+  public filteredCustomerData: any[] = []
+  public selectStatus: 'all' | 'active' | 'inactive' = 'all'
 
-    if (status === 'all') return data;
+  @ViewChild(FormFieldsComponent) formComponent!: FormFieldsComponent;
+  @ViewChild(AddressFieldComponent) addressComponent!: AddressFieldComponent;
+  currentEditId: number | string | null = null;
 
-    return data.filter(customer =>
-      customer.status.toLowerCase() === status
-    );
-  });
 
-  formComponent = viewChild(FormFieldsComponent);
-  addressComponent = viewChild(AddressFieldComponent);
-  currentEditId = signal<number | string | null>(null);
+  constructor(public customerService: CustomerDataService) {
+    this.applyFilter()
+  }
 
-  isSortedByName = signal(false);
-  selectStatus = signal<'all' | 'active' | 'inactive'>('all');
-
-  constructor(public customerService: CustomerDataService) { }
-
-  nameEditInput = signal('');
-  emailEditInput = signal('');
-  statusEditInput = signal('Active');
+  nameEditInput = '';
+  emailEditInput = '';
+  statusEditInput = 'Active';
 
   onCustomerAdded() {
     console.log("Customer Added");
-    console.log(this.customerService.customerData());
+    console.log(this.customerService.customerData);
+    this.applyFilter()
   }
 
   onEditCustomer(data: any) {
-    this.currentEditId.set(data.id)
-    this.nameEditInput.set(data.name);
-    this.emailEditInput.set(data.email);
-    this.statusEditInput.set(data.status);
-    this.addressComponent()?.cityInput.set(data.address.city);
-    this.addressComponent()?.stateInput.set(data.address.state);
-    this.addressComponent()?.pincodeInput.set(data.address.pincode);
+    this.currentEditId = data.id
+    this.nameEditInput = data.name;
+    this.emailEditInput = data.email;
+    this.statusEditInput = data.status;
+    this.addressComponent.cityInput = data.address.city;
+    this.addressComponent.stateInput = data.address.state;
+    this.addressComponent.pincodeInput = data.address.pincode;
+  }
+
+  applyFilter() {
+    const status = this.selectStatus.toLowerCase();
+    const data = this.customerService.customerData;
+
+    if (status === 'all') {
+      this.filteredCustomerData = data;
+    } else {
+      this.filteredCustomerData = data.filter(c => c.status.toLowerCase() === status);
+    }
   }
 
   onUpdateCustomer() {
-    this.customerService.customerData.update((data) =>
-      data.map((customer) => {
-        if (customer.id === this.currentEditId()) {
-          return {
-            ...customer,
-            name: this.nameEditInput(),
-            email: this.emailEditInput(),
-            address: {
-              city: this.addressComponent()?.cityInput() || '',
-              state: this.addressComponent()?.stateInput() || '',
-              pincode: this.addressComponent()?.pincodeInput() || ''
-            },
-            status: this.statusEditInput(),
-          }
+    this.customerService.customerData = this.customerService.customerData.map((customer) => {
+      if (customer.id === this.currentEditId) {
+        return {
+          ...customer,
+          name: this.nameEditInput,
+          email: this.emailEditInput,
+          address: {
+            city: this.addressComponent.cityInput || '',
+            state: this.addressComponent.stateInput || '',
+            pincode: this.addressComponent.pincodeInput || ''
+          },
+          status: this.statusEditInput,
         }
-        return customer;
       }
-      ));
+      return customer;
+    });
+    this.applyFilter()
   }
 
-  sortState = signal<'none' | 'asc' | 'desc'>('none');
+  sortState: 'none' | 'asc' | 'desc' = 'none';
 
   sortByName() {
-
-    const currentState = this.sortState();
-
-    if (currentState === 'asc') {
-      this.customerService.customerData.update((data) =>
-        [...data].sort((a, b) => b.name.localeCompare(a.name))
-      );
-      this.sortState.set('desc');
+    const data = [...this.customerService.customerData];
+    if (this.sortState === 'asc') {
+      data.sort((a, b) => b.name.localeCompare(a.name));
+      this.sortState = 'desc';
     } else {
-      this.customerService.customerData.update((data) =>
-        [...data].sort((a, b) => a.name.localeCompare(b.name))
-      );
-      this.sortState.set('asc');
-
+      data.sort((a, b) => a.name.localeCompare(b.name));
+      this.sortState = 'asc';
     }
+    this.customerService.customerData = data;
+    this.applyFilter()
   }
 
-  filterByStatus(status: string) {
-    console.log(status);
-
-    const selectedStatus = this.selectStatus();
-    if (selectedStatus === 'all') {
-      return this.customerService.customerData();
-    }
-    return this.customerService.customerData().filter(customer => customer.status === selectedStatus);
+  filterByStatus() {
+    this.applyFilter()
   }
 }

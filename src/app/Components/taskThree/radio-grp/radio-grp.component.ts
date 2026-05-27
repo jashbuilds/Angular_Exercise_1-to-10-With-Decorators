@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CustomColorDirective } from '../../../Directives/custom-color.directive';
 
@@ -9,5 +9,5 @@ import { CustomColorDirective } from '../../../Directives/custom-color.directive
   styleUrl: './radio-grp.component.css'
 })
 export class RadioGrpComponent {
-  selectedOption = signal('');
+  selectedOption = 'default'
 }

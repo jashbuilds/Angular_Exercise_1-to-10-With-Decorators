@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
 
 @Injectable({
   providedIn: 'root'
@@ -7,5 +7,5 @@ export class CustomerDataService {
 
   constructor() { }
 
-  customerData = signal<any[]>([]);
+  customerData: any[] = []
 }
