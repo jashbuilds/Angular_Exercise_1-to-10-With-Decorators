@@ -59,6 +59,7 @@ export class CustomerDataComponent {
   onUpdateCustomer() {
     this.customerService.customerData = this.customerService.customerData.map((customer) => {
       if (customer.id === this.currentEditId) {
+        
         return {
           ...customer,
           name: this.nameEditInput,

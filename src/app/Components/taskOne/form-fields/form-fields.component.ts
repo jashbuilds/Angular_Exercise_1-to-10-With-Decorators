@@ -38,6 +38,7 @@ export class FormFieldsComponent implements AfterViewInit {
   onSubmit(form: NgForm) {
 
     this.customerDataService.customerData = this.customerDataService.customerData.concat({
+      id: Date.now(),
       name: this.nameInput,
       email: this.emailInput,
       address: {
