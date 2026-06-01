@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, inject, output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, output, ViewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { AddressFieldComponent } from "./address-field/address-field.component";
 import { CharsOnlyDirective } from '../../../Directives/chars-only.directive';
@@ -11,14 +11,15 @@ import { CustomerDataService } from '../../../Services/customer-data.service';
   styleUrl: './form-fields.component.css'
 })
 export class FormFieldsComponent implements AfterViewInit {
+
+  constructor(public customerDataService: CustomerDataService) {}
+
   @ViewChild('formInputModal') formModal!: ElementRef;
   @ViewChild(AddressFieldComponent) addressField!: AddressFieldComponent;
 
   regExp = /^\d+$/
 
   @ViewChild(NgForm) ngForm!: NgForm;
-
-  private customerDataService = inject(CustomerDataService);
 
   ngAfterViewInit() {
     const modalEl = this.formModal?.nativeElement;

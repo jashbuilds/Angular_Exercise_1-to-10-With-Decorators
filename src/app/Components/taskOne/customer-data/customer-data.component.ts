@@ -30,7 +30,6 @@ export class CustomerDataComponent {
   statusEditInput = 'Active';
 
   onCustomerAdded() {
-    console.log("Customer Added");
     console.log(this.customerService.customerData);
     this.applyFilter()
   }
