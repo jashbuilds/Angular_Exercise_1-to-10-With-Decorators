@@ -6,8 +6,8 @@
         <input type="text" class="form-control mb-2" charsOnly
             id="city" name="city" placeholder="City" #city="ngModel"
             required
-            [(ngModel)]="cityInput"
-            [class.is-invalid]="city.invalid && city.touched && city.dirty"
+            [(ngModel)]="addressInputFields.city"
+            [class.is-invalid]="city.invalid && city.touched"
             [class.is-valid]="city.valid">
         <div class="invalid-feedback">*required</div>
     </div>
@@ -16,8 +16,8 @@
         <input type="text" class="form-control mb-2" charsOnly
             id="state" name="state" placeholder="State" #state="ngModel"
             required
-            [(ngModel)]="stateInput"
-            [class.is-invalid]="state.invalid && state.touched && state.dirty"
+            [(ngModel)]="addressInputFields.state"
+            [class.is-invalid]="state.invalid && state.touched"
             [class.is-valid]="state.valid">
         <div class="invalid-feedback">*required</div>
     </div>
@@ -25,8 +25,8 @@
     <div class="w-100">
         <input type="text" class="form-control mb-2" (keypress)="preventChars($event)"
             id="pincode" maxlength="6" name="pincode" #pincode="ngModel"
-            placeholder="Pincode" required [(ngModel)]="pincodeInput"
-            [class.is-invalid]="pincode.invalid && pincode.touched && pincode.dirty"
+            placeholder="Pincode" required [(ngModel)]="addressInputFields.pincode"
+            [class.is-invalid]="pincode.invalid && pincode.touched"
             [class.is-valid]="pincode.valid">
         <div class="invalid-feedback">*required</div>
     </div>

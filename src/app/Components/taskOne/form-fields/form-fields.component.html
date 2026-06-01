@@ -8,7 +8,7 @@
         </div>
 
         <!-- Modal -->
-        <div class="modal fade" id="formInputModal" data-bs-backdrop="static"
+        <div class="modal fade" #formModal id="formInputModal" data-bs-backdrop="static"
             data-bs-keyboard="false" tabindex="-1"
             #formInputModal aria-labelledby="formInputModalLabel"
             aria-hidden="true">
@@ -28,10 +28,10 @@
                                 <input type="text" class="form-control"
                                     charsOnly placeholder="Name" #name="ngModel"
                                     id="name" name="name" required
-                                    [(ngModel)]="nameInput"
-                                    [class.is-invalid]="name.invalid && name.touched && name.dirty"
+                                    [(ngModel)]="formInputFields.name"
+                                    [class.is-invalid]="name.invalid && name.touched"
                                     [class.is-valid]="name.valid">
-                                <div class="invalid-feedback">Enter valid
+                                <div class="invalid-feedback">*Enter valid
                                     Name!</div>
                             </div>
 
@@ -42,10 +42,10 @@
                                     placeholder="Email" #email="ngModel"
                                     id="email"
                                     name="email" required
-                                    [(ngModel)]="emailInput"
-                                    [class.is-invalid]="(email.invalid || !isEmailValid()) && email.touched && email.dirty"
+                                    [(ngModel)]="formInputFields.email"
+                                    [class.is-invalid]="(email.invalid || !isEmailValid()) && email.touched"
                                     [class.is-valid]="email.valid && isEmailValid()">
-                                <div class="invalid-feedback">Enter valid
+                                <div class="invalid-feedback">*Enter valid
                                     Email!</div>
                             </div>
 
@@ -59,7 +59,7 @@
                                     class="form-label">Status</label>
                                 <select class="form-select" required
                                     aria-label="Default selection example" id="status" name="status"
-                                    [(ngModel)]="statusInput" required>
+                                    [(ngModel)]="formInputFields.status" required>
                                     <option selected>Active</option>
                                     <option value="inactive">Inactive</option>
                                 </select>
@@ -71,8 +71,8 @@
                                     data-bs-dismiss="modal">Close</button>
                                 <button type="submit" class="btn btn-primary"
                                     data-bs-dismiss="modal"
-                                    (click)="onSubmit(form)"
-                                    [disabled]="(form.invalid || !isEmailValid())">Submit</button>
+                                    (click)="handleFormSubmit(form)"
+                                    [disabled]="!isFormValid()">Submit</button>
                             </div>
 
                         </form>

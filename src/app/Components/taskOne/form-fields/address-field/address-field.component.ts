@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule, ControlContainer, NgForm } from '@angular/forms';
 import { CharsOnlyDirective } from '../../../../Directives/chars-only.directive';
+import { addressInputFields } from '../../../../Models/formfields.model';
 
 @Component({
   selector: 'app-address-field',
@@ -11,12 +12,14 @@ import { CharsOnlyDirective } from '../../../../Directives/chars-only.directive'
 })
 export class AddressFieldComponent {
 
-  cityInput = ''
-  stateInput = ''
-  pincodeInput = null
+  addressInputFields: addressInputFields = {
+    city: '',
+    state: '',
+    pincode: ''
+  }
 
   isAddressValid() {
-    return this.cityInput !== '' && this.stateInput !== '' && this.pincodeInput !== null && this.pincodeInput !== '';
+    return this.addressInputFields.city !== '' && this.addressInputFields.state !== '' && this.addressInputFields.pincode !== null && this.addressInputFields.pincode !== '';
   }
 
   preventChars(event: KeyboardEvent) {
